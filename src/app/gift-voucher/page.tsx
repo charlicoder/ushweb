@@ -1782,7 +1782,7 @@ export default function GiftVoucherPage() {
               >
                 {currentPhase === 'category' && (isAr ? 'قسيمة الهدايا' : 'Gift Voucher')}
                 {currentPhase === 'products' && (isAr ? 'اختر المنتج للإهداء' : 'Select Gift Packaging')}
-                {currentPhase === 'branches' && (isAr ? 'اختر فرع السبا أو الخدمة' : 'Select Spa Branch or Home Service')}
+                {currentPhase === 'branches' && (isAr ? 'اختر فرع السبا' : 'Select Spa Branch')}
                 {currentPhase === 'services' && (isAr ? 'اختر خدمات السبا' : 'Choose Spa Services')}
                 {currentPhase === 'details' && (isAr ? 'تفاصيل باقة السبا' : 'Gift a Spa Service Details')}
                 {currentPhase === 'summary' && (isAr ? 'ملخص الهدية' : 'Gift Summary')}
@@ -1792,7 +1792,7 @@ export default function GiftVoucherPage() {
               <p style={{ color: isDark ? '#b5a49c' : TEXT_SEC }} className="text-xs truncate">
                 {currentPhase === 'category' && (isAr ? 'اختر الفئة المثالية لهديتك' : 'Select the perfect gift category')}
                 {currentPhase === 'products' && (isAr ? 'انقر على المنتج لاختياره' : 'Tap a presentation box or hamper')}
-                {currentPhase === 'branches' && (isAr ? 'اختر الفرع أو خدمة المنازل لعرض الخدمات' : 'Select branch or home service for treatments')}
+                {currentPhase === 'branches' && (isAr ? 'اختر الفرع لعرض الخدمات' : 'Select a spa branch for treatments')}
                 {currentPhase === 'services' && (isAr ? 'تجارب استرخاء ملكية لا تُنسى' : 'Select luxury treatments and packages')}
                 {currentPhase === 'details' && (isAr ? 'اختر الغرفة والإضافات والوقت الإضافي' : 'Select suite, add-ons and duration')}
                 {currentPhase === 'summary' && (isAr ? 'أدخل تفاصيل المستلم ورسالة الإهداء' : 'Recipient details, wishes & checkout')}
@@ -2221,18 +2221,18 @@ export default function GiftVoucherPage() {
             {/* Header / Subtitle */}
             <div className="text-center sm:text-start">
               <h3 style={{ color: PRIMARY_BROWN }} className="text-lg sm:text-xl font-bold">
-                {isAr ? 'اختر فرع السبا أو الخدمة' : 'Select Spa Branch or Home Service'}
+                {isAr ? 'اختر فرع السبا' : 'Select Spa Branch'}
               </h3>
               <p style={{ color: '#78716C' }} className="text-xs sm:text-sm mt-1">
                 {isAr
-                  ? 'اختر الفرع أو خدمة المنازل لعرض باقات وتجارب الاسترخاء المتاحة'
-                  : 'Select a branch or Home Service to explore available treatments and experiences'}
+                  ? 'اختر الفرع لعرض باقات وتجارب الاسترخاء المتاحة'
+                  : 'Select a spa branch to explore available treatments and experiences'}
               </p>
             </div>
 
-            {/* Branches Grid: 1 row for desktop and ipad (sm:grid-cols-4 md:grid-cols-4), 2 items per row for mobile (grid-cols-2) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-3 sm:gap-3.5">
-              {allBranches.map((br) => {
+            {/* Branches Grid: 3 columns on desktop/tablet, 2 on mobile (Home Service hidden) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3 sm:gap-3.5">
+              {allBranches.filter((br) => !isHomeServiceBranch(br)).map((br) => {
                 const isSelected = String(selectedBranch?.branch_id || selectedBranch?.id) === String(br.branch_id || br.id);
                 const isHome = isHomeServiceBranch(br);
                 const branchName = (isAr ? br.name_ar : br.name_en) || br.name;
