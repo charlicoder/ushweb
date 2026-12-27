@@ -191,7 +191,7 @@ export default function HomeLinkHub() {
       {/* Full-bleed luxury spa massage background photo */}
       <div
         className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105"
-        style={{ backgroundImage: "url('/images/hero-2.jpg')" }}
+        style={{ backgroundImage: "url('/images/home-bg.jpg')" }}
         aria-hidden="true"
       />
       {/* Warm moody dark espresso vignette overlay matching the luxury reference */}
