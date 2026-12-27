@@ -10,10 +10,6 @@ import {
   USH_SUPPORT_PHONE_E164,
   USH_SUPPORT_PHONE_TEL_HREF,
   USH_SUPPORT_WHATSAPP_HREF,
-  USH_BUSINESS_PHONE_DISPLAY,
-  USH_BUSINESS_PHONE_E164,
-  USH_BUSINESS_PHONE_TEL_HREF,
-  USH_BUSINESS_WHATSAPP_HREF,
   USH_EMAIL_DISPLAY,
   USH_EMAIL_MAILTO_HREF,
   USH_ADDRESS,
@@ -23,7 +19,6 @@ export default function ContactUsClient() {
   const { isAr } = useApp();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSupportPhone, setCopiedSupportPhone] = useState(false);
-  const [copiedBusinessPhone, setCopiedBusinessPhone] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -43,12 +38,6 @@ export default function ContactUsClient() {
     navigator.clipboard.writeText(USH_SUPPORT_PHONE_E164);
     setCopiedSupportPhone(true);
     setTimeout(() => setCopiedSupportPhone(false), 2500);
-  };
-
-  const copyBusinessPhone = () => {
-    navigator.clipboard.writeText(USH_BUSINESS_PHONE_E164);
-    setCopiedBusinessPhone(true);
-    setTimeout(() => setCopiedBusinessPhone(false), 2500);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -161,7 +150,7 @@ export default function ContactUsClient() {
               </h3>
 
               {/* Number 1: Customer Support & Call Center */}
-              <div className="mb-4 pb-3 border-b border-spa-petal/40 dark:border-white/10">
+              <div>
                 <span className="text-[11px] font-semibold text-spa-cherry dark:text-spa-rose block mb-0.5">
                   {isAr ? 'خدمة العملاء ومركز الاتصال:' : 'Customer Support & Call Center:'}
                 </span>
@@ -189,39 +178,6 @@ export default function ContactUsClient() {
                     className="inline-flex items-center justify-center text-[11px] text-spa-muted dark:text-[#b5a49c] hover:text-spa-text dark:hover:text-white py-1 px-2 rounded-md border border-spa-petal/70 dark:border-white/15 transition-colors"
                   >
                     {copiedSupportPhone ? (isAr ? '✓ تـم' : '✓ Copied') : (isAr ? 'نسخ' : 'Copy')}
-                  </button>
-                </div>
-              </div>
-
-              {/* Number 2: Owner / Business Contact */}
-              <div>
-                <span className="text-[11px] font-semibold text-spa-cherry dark:text-spa-rose block mb-0.5">
-                  {isAr ? 'تواصل المالك وإدارة الأعمال:' : 'Owner / Business Contact:'}
-                </span>
-                <p className="text-sm font-bold text-spa-text dark:text-[#f7eee9] font-mono mb-2">
-                  {USH_BUSINESS_PHONE_DISPLAY}
-                </p>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <a
-                    href={USH_BUSINESS_PHONE_TEL_HREF}
-                    className="inline-flex items-center justify-center gap-1 text-[11px] font-medium !text-white bg-spa-text dark:bg-spa-cherry hover:bg-spa-cherry transition-colors py-1 px-2.5 rounded-md"
-                  >
-                    {isAr ? 'اتصال' : 'Call'}
-                  </a>
-                  <a
-                    href={USH_BUSINESS_WHATSAPP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 transition-colors py-1 px-2.5 rounded-md"
-                  >
-                    WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyBusinessPhone}
-                    className="inline-flex items-center justify-center text-[11px] text-spa-muted dark:text-[#b5a49c] hover:text-spa-text dark:hover:text-white py-1 px-2 rounded-md border border-spa-petal/70 dark:border-white/15 transition-colors"
-                  >
-                    {copiedBusinessPhone ? (isAr ? '✓ تـم' : '✓ Copied') : (isAr ? 'نسخ' : 'Copy')}
                   </button>
                 </div>
               </div>
@@ -486,10 +442,6 @@ export default function ContactUsClient() {
                     <p>
                       <span className="font-medium text-spa-text dark:text-[#f7eee9]">{isAr ? 'خدمة العملاء ومركز الاتصال:' : 'Customer Support:'}</span>{' '}
                       {USH_SUPPORT_PHONE_DISPLAY}
-                    </p>
-                    <p>
-                      <span className="font-medium text-spa-text dark:text-[#f7eee9]">{isAr ? 'تواصل المالك / إدارة الأعمال:' : 'Owner / Business Contact:'}</span>{' '}
-                      {USH_BUSINESS_PHONE_DISPLAY}
                     </p>
                   </div>
                 </div>

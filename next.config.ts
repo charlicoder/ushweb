@@ -4,11 +4,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/',
-        destination: '/gift-voucher',
-        permanent: false,
-      },
-      {
         source: '/terms',
         destination: '/privacy-policy',
         permanent: false,

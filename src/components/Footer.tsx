@@ -3,8 +3,6 @@
 import {
     USH_PHONE_DISPLAY,
     USH_PHONE_TEL_HREF,
-    USH_BUSINESS_PHONE_DISPLAY,
-    USH_BUSINESS_PHONE_TEL_HREF,
     USH_EMAIL_DISPLAY,
     USH_EMAIL_MAILTO_HREF,
     USH_ADDRESS,
@@ -132,14 +130,12 @@ export default function Footer() {
                                 </p>
                                 <p>
                                     {isAr ? 'خدمة العملاء ومركز الاتصال:' : 'Support & Call Center:'}{' '}
-                                    <a href={USH_PHONE_TEL_HREF} className="hover:text-spa-rose transition-colors">
+                                    <a
+                                        href={USH_PHONE_TEL_HREF}
+                                        style={{ color: '#efa697' }}
+                                        className="!text-[#efa697] hover:opacity-80 transition-opacity duration-300"
+                                    >
                                         {USH_PHONE_DISPLAY}
-                                    </a>
-                                </p>
-                                <p>
-                                    {isAr ? 'تواصل المالك / إدارة الأعمال:' : 'Owner / Business Contact:'}{' '}
-                                    <a href={USH_BUSINESS_PHONE_TEL_HREF} className="hover:text-spa-rose transition-colors">
-                                        {USH_BUSINESS_PHONE_DISPLAY}
                                     </a>
                                 </p>
                                 <p>
@@ -169,7 +165,7 @@ export default function Footer() {
                                     <a
                                         href={link.href}
                                         onClick={(e) => { e.preventDefault(); handleScroll(link.href); }}
-                                        className="text-xs sm:text-sm text-white/85 hover:text-spa-rose transition-colors duration-300"
+                                        className="text-xs sm:text-sm !text-white/90 hover:!text-[#efa697] transition-colors duration-300"
                                     >
                                         {link.label}
                                     </a>
@@ -224,15 +220,15 @@ export default function Footer() {
                                 : 'Quiet Ush Thai Spa Health Institute for Women (USH Spa). All Rights Reserved.'}
                         </p>
                         <span>|</span>
-                        <a href="/contact-us" className="hover:text-spa-rose transition-colors duration-300">
+                        <a href="/contact-us" className="!text-white/75 hover:!text-[#efa697] transition-colors duration-300">
                             {isAr ? 'اتصل بنا' : 'Contact Us'}
                         </a>
                         <span>|</span>
-                        <a href="/privacy-policy" className="hover:text-spa-rose transition-colors duration-300">
+                        <a href="/privacy-policy" className="!text-white/75 hover:!text-[#efa697] transition-colors duration-300">
                             {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
                         </a>
                         <span>|</span>
-                        <a href="/marketing" className="hover:text-spa-rose transition-colors duration-300">
+                        <a href="/marketing" className="!text-white/75 hover:!text-[#efa697] transition-colors duration-300">
                             {isAr ? 'بيانات التسويق' : 'Marketing Details'}
                         </a>
                     </div>
@@ -247,7 +243,7 @@ export default function Footer() {
                                     href={social.href}
                                     target={social.href.startsWith('http') ? '_blank' : undefined}
                                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    className="text-white/60 text-xs hover:text-spa-rose transition-colors duration-300"
+                                    className="!text-white/75 text-xs hover:!text-[#efa697] transition-colors duration-300"
                                 >
                                     {social.label}
                                 </a>
